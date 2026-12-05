@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="VWAJ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandas · por RPA · Norconsult</title>
+<link rel="icon" href="static/logo_n.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/vendor/leaflet.css">
+<link rel="stylesheet" href="static/style.css?v=1796322511">
+<script src="static/vendor/leaflet.js"></script>
+<script src="static/vendor/chart.umd.js"></script>
+</head>
+<body class="estatico pg-lotes">
+
+<header class="topo">
+  <div class="topo-linha">
+    <a class="marca" href="visao_geral.html" style="text-decoration:none">
+      <img src="static/logo_n.png" alt="Norconsult">
+      <div class="t1" title="Painel de Acompanhamento de Fiscais · Norconsult · EMLURB Recife · SIGA">Painel</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="and-selo" style="margin-right:4px" title="Versão simplificada">✦ Simplificado</a>
+      <a href="visao_geral.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>
+</svg>Visão geral</a>
+      <a href="desempenho.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+</svg>Desempenho</a>
+      <a href="monitoramento.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/>
+</svg>Monitoramento</a>
+      <a href="lotes.html" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="m3 5 1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/>
+</svg>Demandas</a>
+      <a href="geovista.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>
+</svg>GeoVista</a>
+      <a href="analises.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+</svg>Análises</a>
+    
+    </nav>
+    
+    <div class="topo-dir">
+      
+      <div class="status-coleta" id="statusColeta"><div class="spin"></div><span id="statusTexto">Coletando…</span></div>
+      <button class="tb-ic av-selo" id="avSelo" type="button" onclick="Avisos.abrir()" aria-label="Avisos do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><i class="av-ponto" id="avPonto" hidden></i><span class="tb-dica">Avisos do dia: ontem e hoje</span></button>
+      
+      
+      <div class="selo-leitura" title="Versão de leitura · coleta geral 05/12/2026 17:02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+</svg><div><b>Leitura</b> · 05/12 17:02</div></div>
+      
+      
+    </div>
+  </div>
+</header>
+<main class="pagina">
+
+
+
+
+<section class="dz-faixa">
+  <div class="dz-frevo" aria-hidden="true"></div>
+  <div class="dz-linha">
+    <div><small>DEMANDAS · COLETA DE 05/12 17:02</small>
+      <h1>Cada fiscal com o que tem para fazer</h1>
+      <p>Cada RPA com os seus fiscais.</p></div>
+    
+  </div>
+  
+</section>
+<nav class="dz-abas" aria-label="Demandas">
+  <a href="lotes.html" class="">Por fiscal</a>
+  <a href="demandas_rpa.html" class="on">Por RPA</a>
+  <a href="demandas_lista.html" class="">Todas as demandas</a>
+  <a href="demandas_historico.html" class="">Histórico</a>
+  
+</nav>
+
+
+
+<section class="dmr">
+  <header class="dmr-cab"><h2>RPA 1</h2><span style="font-size:13px">1 fiscal(is) · 0% feito</span>
+    <div class="dmr-n"><span>pendentes<b>65</b>faltam</span>
+      <span>sex 04/12<b>0</b>resolvidos</span><span>hoje<b>0</b>resolvidos</span></div></header>
+  <div class="dmr-fs">
+  
+    <div class="dmr-f" style="--c:#3F51B5">
+      <div class="dmr-f-cab"><span class="dmf-av">R</span><div><b>RONALD</b><small>SIGA · F06</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="/lotes#f-RONALD"
+         title="Ver o cartão do fiscal">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">2 demandas ›</small></span><small>0 de 65 feitos · 0%</small></div>
+        <div class="dmf-g-num"><b>65</b><span>faltam</span></div><div class="dmf-barra"><i style="width:0%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_155.html" class="dmr-dch" style="--pc:#3F51B5" title="Demanda de Fiscalização · 03/12/2026">
+  <b>Demanda de Fiscalização · 03/12/2026</b><span>faltam <b>51</b> de 51</span><i style="width:0%"></i></a><a href="lote_154.html" class="dmr-dch" style="--pc:#3F51B5" title="Demanda de Fiscalização · 03/12/2026">
+  <b>Demanda de Fiscalização · 03/12/2026</b><span>faltam <b>14</b> de 14</span><i style="width:0%"></i></a></div>
+
+      
+
+<form method="post" action="/lotes/unificar" class="dmj so-local"
+      onsubmit="return confirm('Juntar numa demanda só tudo o que falta de RONALD?\n\n65 ID(s) pendentes de 2 demandas vão para UMA demanda nova de hoje.\nAs demandas antigas ficam só com o que já foi feito e vão para o Histórico.')">
+  <input type="hidden" name="nome" value="RONALD"><input type="hidden" name="volta" value="/lotes?aba=rpa">
+  <span class="dmj-txt"><b>2 demandas com pendentes</b> — junte numa só para o fiscal ter uma lista única</span>
+  <button class="dmj-bt">Juntar numa demanda só (65 IDs)</button>
+</form>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (1)</div>
+      <div class="dmr-bai"><span>Santo Amaro · 65</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span><span>último avanço <b>24/11</b></span></div>
+    </div>
+  
+  </div>
+</section>
+
+<section class="dmr">
+  <header class="dmr-cab"><h2>RPA 2</h2><span style="font-size:13px">1 fiscal(is) · 15% feito</span>
+    <div class="dmr-n"><span>pendentes<b>89</b>faltam</span>
+      <span>sex 04/12<b>0</b>resolvidos</span><span>hoje<b>0</b>resolvidos</span></div></header>
+  <div class="dmr-fs">
+  
+    <div class="dmr-f" style="--c:#3F51B5">
+      <div class="dmr-f-cab"><span class="dmf-av">F</span><div><b>FABIO</b><small>SIGA · F15</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="lote_148.html"
+         title="Abrir a demanda">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">1 demanda ›</small></span><small>16 de 105 feitos · 15%</small></div>
+        <div class="dmf-g-num"><b>89</b><span>faltam</span></div><div class="dmf-barra"><i style="width:15%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_148.html" class="dmr-dch" style="--pc:#3F51B5" title="Pendências — DEMANDA FABIO — tudo o que falta · 02/12 · 02/12/2026">
+  <b>Pendências — DEMANDA FABIO — tudo o…</b><span>faltam <b>89</b> de 105</span><i style="width:15%"></i></a></div>
+
+      
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>Pendências — DEMANDA FABIO — tudo o que falta ·…</b></span></div>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (15)</div>
+      <div class="dmr-bai"><span>Agua Fria · 18</span><span>Alto Jose Bonifacio · 14</span><span>Dois Unidos · 12</span><span>Campo Grande · 11</span><span>Arruda · 7</span><span>Beberibe · 5</span><span>+9</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span><span>último avanço <b>03/12</b></span></div>
+    </div>
+  
+  </div>
+</section>
+
+<section class="dmr">
+  <header class="dmr-cab"><h2>RPA 3</h2><span style="font-size:13px">1 fiscal(is) · 42% feito</span>
+    <div class="dmr-n"><span>pendentes<b>40</b>faltam</span>
+      <span>sex 04/12<b>0</b>resolvidos</span><span>hoje<b>0</b>resolvidos</span></div></header>
+  <div class="dmr-fs">
+  
+    <div class="dmr-f" style="--c:#7B4FD6">
+      <div class="dmr-f-cab"><span class="dmf-av">CR</span><div><b>CARLOS ROBERTO</b><small>Drenagem · F13</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="lote_134.html"
+         title="Abrir a demanda">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">1 demanda ›</small></span><small>29 de 69 feitos · 42%</small></div>
+        <div class="dmf-g-num"><b>40</b><span>faltam</span></div><div class="dmf-barra"><i style="width:42%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_134.html" class="dmr-dch" style="--pc:#7B4FD6" title="Demanda de Fiscalização · 01/12/2026">
+  <b>Demanda de Fiscalização · 01/12/2026</b><span>faltam <b>40</b> de 69</span><i style="width:42%"></i></a></div>
+
+      
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>Demanda de Fiscalização · 01/12/2026</b></span></div>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (17)</div>
+      <div class="dmr-bai"><span>Campo Grande · 7</span><span>Espinheiro · 6</span><span>Arruda · 4</span><span>Parnamirim · 4</span><span>Porto da Madeira · 4</span><span>Encruzilhada · 3</span><span>+11</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span><span>último avanço <b>02/12</b></span></div>
+    </div>
+  
+  </div>
+</section>
+
+<section class="dmr">
+  <header class="dmr-cab"><h2>RPA 4</h2><span style="font-size:13px">2 fiscal(is) · 25% feito</span>
+    <div class="dmr-n"><span>pendentes<b>98</b>faltam</span>
+      <span>sex 04/12<b>0</b>resolvidos</span><span>hoje<b>0</b>resolvidos</span></div></header>
+  <div class="dmr-fs">
+  
+    <div class="dmr-f" style="--c:#7B4FD6">
+      <div class="dmr-f-cab"><span class="dmf-av">W</span><div><b>WELLINGTON</b><small>Drenagem · F14 · mesmo login de JOÃO PAULO, MARCELO</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="lote_136.html"
+         title="Abrir a demanda">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">1 demanda ›</small></span><small>0 de 51 feitos · 0%</small></div>
+        <div class="dmf-g-num"><b>51</b><span>faltam</span></div><div class="dmf-barra"><i style="width:0%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_136.html" class="dmr-dch" style="--pc:#7B4FD6" title="Tampões de Fibra - Wellington · 01/12/2026">
+  <b>Tampões de Fibra - Wellington · 01/…</b><span>faltam <b>51</b> de 51</span><i style="width:0%"></i></a></div>
+
+      
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>Tampões de Fibra - Wellington · 01/12/2026</b></span></div>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (1)</div>
+      <div class="dmr-bai"><span>Cordeiro · 51</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span></div>
+    </div>
+  
+    <div class="dmr-f" style="--c:#B35F00">
+      <div class="dmr-f-cab"><span class="dmf-av">JP</span><div><b>JOÃO PAULO</b><small>Drenagem · F14 · mesmo login de WELLINGTON, MARCELO</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="lote_149.html"
+         title="Abrir a demanda">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">1 demanda ›</small></span><small>33 de 80 feitos · 41%</small></div>
+        <div class="dmf-g-num"><b>47</b><span>faltam</span></div><div class="dmf-barra"><i style="width:41%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_149.html" class="dmr-dch" style="--pc:#B35F00" title="DEMANDA JOÃO PAULO — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026">
+  <b>DEMANDA JOÃO PAULO</b><span>faltam <b>47</b> de 80</span><i style="width:41%"></i></a></div>
+
+      
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>DEMANDA JOÃO PAULO</b></span></div>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (3)</div>
+      <div class="dmr-bai"><span>Prado · 42</span><span>Cordeiro · 3</span><span>Torre · 2</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span><span>último avanço <b>03/12</b></span></div>
+    </div>
+  
+  </div>
+</section>
+
+<section class="dmr">
+  <header class="dmr-cab"><h2>RPA 5</h2><span style="font-size:13px">2 fiscal(is) · 62% feito</span>
+    <div class="dmr-n"><span>pendentes<b>125</b>faltam</span>
+      <span>sex 04/12<b>0</b>resolvidos</span><span>hoje<b>0</b>resolvidos</span></div></header>
+  <div class="dmr-fs">
+  
+    <div class="dmr-f" style="--c:#0A64C2">
+      <div class="dmr-f-cab"><span class="dmf-av">M</span><div><b>MARCELO</b><small>Drenagem · F14 · mesmo login de WELLINGTON, JOÃO PAULO</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="lote_126.html"
+         title="Abrir a demanda">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">1 demanda ›</small></span><small>179 de 303 feitos · 59%</small></div>
+        <div class="dmf-g-num"><b>124</b><span>faltam</span></div><div class="dmf-barra"><i style="width:59%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_126.html" class="dmr-dch" style="--pc:#0A64C2" title="Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026">
+  <b>DEMANDA MARCELO</b><span>faltam <b>124</b> de 303</span><i style="width:59%"></i></a></div>
+
+      
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>DEMANDA MARCELO</b></span></div>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (14)</div>
+      <div class="dmr-bai"><span>Barro · 27</span><span>Bongi · 26</span><span>Mustardinha · 16</span><span>Jiquia · 14</span><span>Areias · 11</span><span>Jardim Sao Paulo · 11</span><span>+8</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span><span>último avanço <b>01/12</b></span></div>
+    </div>
+  
+    <div class="dmr-f" style="--c:#B3261E">
+      <div class="dmr-f-cab"><span class="dmf-av">W</span><div><b>WELDSON</b><small>SIGA · F09</small></div></div>
+      
+      
+      <a class="dmf-g dmf-g-orig dmr-link" href="lote_132.html"
+         title="Abrir a demanda">
+        <div class="dmf-g-cab"><span>Demandas pendentes <small class="dmr-q">1 demanda ›</small></span><small>23 de 24 feitos · 96%</small></div>
+        <div class="dmf-g-num"><b>1</b><span>falta</span></div><div class="dmf-barra"><i style="width:96%"></i></div></a>
+      
+
+<div class="dmr-dem"><a href="lote_132.html" class="dmr-dch" style="--pc:#B3261E" title="DEMANDA WELDSON — tudo o que falta · 01/12">
+  <b>DEMANDA WELDSON — tudo o que falta …</b><span>faltam <b>1</b> de 24</span><i style="width:96%"></i></a></div>
+
+      
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>DEMANDA WELDSON — tudo o que falta · 01/12</b></span></div>
+
+
+      <div class="dmf-rot" style="margin-top:6px">Bairros com pendentes (1)</div>
+      <div class="dmr-bai"><span>Areias · 1</span></div>
+      <div class="dmf-dia" style="margin-top:6px"><span>sex 04/12 <b>0</b></span><span>hoje <b>0</b></span><span>último avanço <b>03/12</b></span></div>
+    </div>
+  
+  </div>
+</section>
+
+
+
+<div class="rodape">Painel de Acompanhamento de Fiscais · SIGA-BOT · prazos: Arterial 1/2/3 · Coletora 3/5/7 · Local 5/7/10 dias
+  <div class="rod-vwaj"><img src="static/marca/vwaj_assinatura.png" alt="desenvolvido por VWAJ" title="desenvolvido por VWAJ"></div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<div class="av-fundo" id="avFundo" hidden onclick="if(event.target===this)Avisos.fechar()"><section class="av-modal" role="dialog" aria-modal="true" aria-labelledby="avTit">
+  <header class="av-cab"><div><span class="av-chip">Avisos do dia</span><h2 id="avTit">Ontem e hoje</h2><p id="avPeriodo"></p></div>
+    <button type="button" class="and-x" onclick="Avisos.fechar()" aria-label="Fechar">✕</button></header>
+  <div class="av-corpo" id="avCorpo"><div class="av-carregando">Montando o resumo…</div></div>
+  <footer class="av-rod"><a class="btn" href="desempenho.html" id="avDesemp">Ver no Desempenho</a><a class="btn" href="lotes.html">Demandas</a>
+    <button type="button" class="btn prim" onclick="Avisos.entendi()">Entendi</button></footer>
+</section></div>
+<script>window.PAGINA = "lotes";window.ALAG_MAPA = false;</script>
+<script src="static/avisos.js?v=1796322511" defer></script>
+<script>window.CARTO={key:"",estilo:"light_all",osm:true};window.ESTATICO=true;window.SIGA_URL="https://novosiga.rdmapps.com.br/pt-BR/service_orders/details?q%5Bid_eq%5D={id}";window.SIGA_URL_RESUMO="https://novosiga.rdmapps.com.br/pt-BR/service_orders/summary?q%5Bid_eq%5D={id}";</script>
+<script src="static/painel.js?v=1796322511"></script>
+
+
+
+</body>
+</html>
