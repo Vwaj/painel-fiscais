@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="VWAJ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandas · por fiscal · Norconsult</title>
+<link rel="icon" href="static/logo_n.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/vendor/leaflet.css">
+<link rel="stylesheet" href="static/style.css?v=1796910228">
+<script src="static/vendor/leaflet.js"></script>
+<script src="static/vendor/chart.umd.js"></script>
+</head>
+<body class="estatico pg-lotes">
+
+<header class="topo">
+  <div class="topo-linha">
+    <a class="marca" href="visao_geral.html" style="text-decoration:none">
+      <img src="static/logo_n.png" alt="Norconsult">
+      <div class="t1" title="Painel de Acompanhamento de Fiscais · Norconsult · EMLURB Recife · SIGA">Painel</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="and-selo" style="margin-right:4px" title="Versão simplificada">✦ Simplificado</a>
+      <a href="visao_geral.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>
+</svg>Visão geral</a>
+      <a href="desempenho.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+</svg>Desempenho</a>
+      <a href="monitoramento.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/>
+</svg>Monitoramento</a>
+      <a href="lotes.html" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="m3 5 1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/>
+</svg>Demandas</a>
+      <a href="geovista.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>
+</svg>GeoVista</a>
+      <a href="analises.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+</svg>Análises</a>
+    
+    </nav>
+    
+    <div class="topo-dir">
+      
+      <div class="status-coleta" id="statusColeta"><div class="spin"></div><span id="statusTexto">Coletando…</span></div>
+      <button class="tb-ic av-selo" id="avSelo" type="button" onclick="Avisos.abrir()" aria-label="Avisos do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><i class="av-ponto" id="avPonto" hidden></i><span class="tb-dica">Avisos do dia: ontem e hoje</span></button>
+      
+      
+      <div class="selo-leitura" title="Versão de leitura · coleta geral 12/12/2026 07:02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+</svg><div><b>Leitura</b> · 12/12 07:02</div></div>
+      
+      
+    </div>
+  </div>
+</header>
+<main class="pagina">
+
+
+
+
+<section class="dz-faixa">
+  <div class="dz-frevo" aria-hidden="true"></div>
+  <div class="dz-linha">
+    <div><small>DEMANDAS · COLETA DE 12/12 07:02</small>
+      <h1>Cada fiscal com o que tem para fazer</h1>
+      <p>Uma carta por pessoa, com tudo o que ela tem pendente. Conta para quem é o responsável, mesmo usando outro login.</p></div>
+    
+  </div>
+  
+</section>
+<nav class="dz-abas" aria-label="Demandas">
+  <a href="lotes.html" class="on">Por fiscal</a>
+  <a href="demandas_rpa.html" class="">Por RPA</a>
+  <a href="demandas_lista.html" class="">Todas as demandas</a>
+  <a href="demandas_historico.html" class="">Histórico</a>
+  
+</nav>
+
+
+
+
+
+<a class="dz-fora" href="/trocar-fiscal" title="Abrir o Trocar fiscal">
+  <span class="dz-fora-i">!</span><span><b>1 ID pendente em login fora dos ativos</b>
+  (F11) — não aparece nos cartões. Passe para um fiscal ativo no Trocar fiscal.</span><em>Trocar fiscal ›</em></a>
+
+
+
+<div class="dz-ctrl">
+  <div class="dz-fts" id="dmfNat"><button class="dz-ft on" data-v="">Todos</button><button class="dz-ft" data-v="SIGA">SIGA</button><button class="dz-ft" data-v="Drenagem">Drenagem</button></div>
+  <div class="dz-fts" id="dmfOrd"><button class="dz-ft on" data-v="falta">Mais pendentes</button><button class="dz-ft" data-v="parado">Parados primeiro</button><button class="dz-ft" data-v="pct">Mais adiantados</button></div>
+</div>
+
+<div class="dz-grade" id="dmfLista">
+
+  
+  
+  
+  
+  <article class="dc" id="f-FABIO" data-nat="SIGA" data-falta="76" data-pct="28" data-parado="0" style="--c:#3F51B5">
+    <div class="dc-cab">
+      <span class="dc-foto tem" style="background-image:url('/static/fiscais/fabio_pereira.jpg')">F</span>
+      <div class="dc-nome"><b>Fabio</b>
+        <span>F15 · RPA 2 · SIGA</span>
+        </div>
+    </div>
+    <div class="dc-num"><span class="p">28%</span><span class="f"><b>76</b> faltam de 105</span></div>
+    <div class="dc-barra"><i style="width:28%"></i></div>
+    
+
+
+
+<div class="d7" style="--mx:7">
+  <div class="d7-top"><span>feitos por dia · 7 dias</span>
+    <span class="d7-tot"><b>13</b> no total · média <b>3,2</b>/dia útil</span></div>
+  <div class="d7-g">
+  
+    
+    <div class="d7-c fds" title="dom 06/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">dom</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="seg 07/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">seg</span>
+    </div>
+  
+    
+    <div class="d7-c fds" title="ter 08/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">ter</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="qua 09/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">qua</span>
+    </div>
+  
+    
+    <div class="d7-c" title="qui 10/12: 6 feitos">
+      <span class="d7-n">6</span>
+      <span class="d7-b"><i style="height:86%"></i></span>
+      <span class="d7-d">qui</span>
+    </div>
+  
+    
+    <div class="d7-c topo" title="sex 11/12: 7 feitos">
+      <span class="d7-n">7</span>
+      <span class="d7-b"><i style="height:100%"></i></span>
+      <span class="d7-d">sex</span>
+    </div>
+  
+    
+    <div class="d7-c hoje fds" title="sáb 12/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sáb<em>hoje</em></span>
+    </div>
+  
+  </div>
+</div>
+
+    <div class="dc-rod"><span class="dc-st ontem">andou no último dia útil</span>
+      <span>1 demanda · último avanço 11/12</span></div>
+    <div class="dc-dem">
+      <a href="lote_148.html" title="Pendências — DEMANDA FABIO — tudo o que falta · 02/12 · 02/12/2026"><span>Demanda 02/12</span><span>faltam <b>76</b> · 28%</span></a>
+      
+      
+      
+    </div>
+    
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>Pendências — DEMANDA FABIO — tudo o que falta ·…</b></span></div>
+
+
+    <div class="dc-bts">
+      <a class="dc-bt esc" target="_blank" href="/demanda/gerar?lote=148&amp;formato=pdf&amp;modelo=foto&amp;titulo=Pend%C3%AAncias+%E2%80%94+Pend%C3%AAncias+%E2%80%94+DEMANDA+FABIO+%E2%80%94+tudo+o+que+falta+%C2%B7+02/12+%C2%B7+02/12/2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>
+</svg>PDF pendentes</a>
+      <button type="button" class="dc-bt wa" onclick="abrirWhatsApp('lote=148&titulo=Pend%C3%AAncias%20%E2%80%94%20Pend%C3%AAncias%20%E2%80%94%20DEMANDA%20FABIO%20%E2%80%94%20tudo%20o%20que%20falta%20%C2%B7%2002/12%20%C2%B7%2002/12/2026')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>
+</svg>WhatsApp</button>
+      <a class="dc-bt" href="lote_148.html">Abrir ›</a></div>
+    
+  </article>
+
+  
+  
+  
+  
+  <article class="dc" id="f-WASHINGTON" data-nat="SIGA" data-falta="16" data-pct="6" data-parado="0" style="--c:#B35F00">
+    <div class="dc-cab">
+      <span class="dc-foto tem" style="background-image:url('/static/fiscais/washington_silva.jpg')">W</span>
+      <div class="dc-nome"><b>Washington</b>
+        <span>F08 · RPA 4 · SIGA</span>
+        </div>
+    </div>
+    <div class="dc-num"><span class="p">6%</span><span class="f"><b>16</b> faltam de 17</span></div>
+    <div class="dc-barra"><i style="width:6%"></i></div>
+    
+
+
+
+<div class="d7" style="--mx:51">
+  <div class="d7-top"><span>feitos por dia · 7 dias</span>
+    <span class="d7-tot"><b>99</b> no total · média <b>24,8</b>/dia útil</span></div>
+  <div class="d7-g">
+  
+    
+    <div class="d7-c fds" title="dom 06/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">dom</span>
+    </div>
+  
+    
+    <div class="d7-c" title="seg 07/12: 43 feitos">
+      <span class="d7-n">43</span>
+      <span class="d7-b"><i style="height:84%"></i></span>
+      <span class="d7-d">seg</span>
+    </div>
+  
+    
+    <div class="d7-c fds" title="ter 08/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">ter</span>
+    </div>
+  
+    
+    <div class="d7-c topo" title="qua 09/12: 51 feitos">
+      <span class="d7-n">51</span>
+      <span class="d7-b"><i style="height:100%"></i></span>
+      <span class="d7-d">qua</span>
+    </div>
+  
+    
+    <div class="d7-c" title="qui 10/12: 4 feitos">
+      <span class="d7-n">4</span>
+      <span class="d7-b"><i style="height:9%"></i></span>
+      <span class="d7-d">qui</span>
+    </div>
+  
+    
+    <div class="d7-c" title="sex 11/12: 1 feito">
+      <span class="d7-n">1</span>
+      <span class="d7-b"><i style="height:9%"></i></span>
+      <span class="d7-d">sex</span>
+    </div>
+  
+    
+    <div class="d7-c hoje fds" title="sáb 12/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sáb<em>hoje</em></span>
+    </div>
+  
+  </div>
+</div>
+
+    <div class="dc-rod"><span class="dc-st ontem">andou no último dia útil</span>
+      <span>1 demanda · último avanço 11/12</span></div>
+    <div class="dc-dem">
+      <a href="lote_171.html" title="Demanda de Fiscalização · 11/12/2026"><span>Demanda 11/12</span><span>faltam <b>16</b> · 6%</span></a>
+      
+      
+      
+    </div>
+    
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>Demanda de Fiscalização · 11/12/2026</b></span></div>
+
+
+    <div class="dc-bts">
+      <a class="dc-bt esc" target="_blank" href="/demanda/gerar?lote=171&amp;formato=pdf&amp;modelo=foto&amp;titulo=Pend%C3%AAncias+%E2%80%94+Demanda+de+Fiscaliza%C3%A7%C3%A3o+%C2%B7+11/12/2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>
+</svg>PDF pendentes</a>
+      <button type="button" class="dc-bt wa" onclick="abrirWhatsApp('lote=171&titulo=Pend%C3%AAncias%20%E2%80%94%20Demanda%20de%20Fiscaliza%C3%A7%C3%A3o%20%C2%B7%2011/12/2026')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>
+</svg>WhatsApp</button>
+      <a class="dc-bt" href="lote_171.html">Abrir ›</a></div>
+    
+  </article>
+
+  
+  
+  
+  
+  <article class="dc" id="f-JOÃO-PAULO" data-nat="Drenagem" data-falta="47" data-pct="41" data-parado="5" style="--c:#B35F00">
+    <div class="dc-cab">
+      <span class="dc-foto">JP</span>
+      <div class="dc-nome"><b>João Paulo</b>
+        <span>F14 · RPA 4 · Drenagem</span>
+        <br><span class="dc-div" title="O mesmo login do SIGA é usado por mais de uma pessoa. Cada uma tem as próprias demandas.">mesmo login de MARCELO</span></div>
+    </div>
+    <div class="dc-num"><span class="p">41%</span><span class="f"><b>47</b> faltam de 80</span></div>
+    <div class="dc-barra"><i style="width:41%"></i></div>
+    
+
+
+
+<div class="d7" style="--mx:1">
+  <div class="d7-top"><span>feitos por dia · 7 dias</span>
+    <span class="d7-tot"><b>0</b> no total</span></div>
+  <div class="d7-g">
+  
+    
+    <div class="d7-c fds" title="dom 06/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">dom</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="seg 07/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">seg</span>
+    </div>
+  
+    
+    <div class="d7-c fds" title="ter 08/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">ter</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="qua 09/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">qua</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="qui 10/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">qui</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="sex 11/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sex</span>
+    </div>
+  
+    
+    <div class="d7-c hoje fds" title="sáb 12/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sáb<em>hoje</em></span>
+    </div>
+  
+  </div>
+</div>
+
+    <div class="dc-rod"><span class="dc-st parado">parado há 5 dia(s) útil(eis)</span>
+      <span>1 demanda · último avanço 03/12</span></div>
+    <div class="dc-dem">
+      <a href="lote_149.html" title="DEMANDA JOÃO PAULO — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026"><span>DEMANDA JOÃO PAULO</span><span>faltam <b>47</b> · 41%</span></a>
+      
+      
+      
+    </div>
+    
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>DEMANDA JOÃO PAULO</b></span></div>
+
+
+    <div class="dc-bts">
+      <a class="dc-bt esc" target="_blank" href="/demanda/gerar?lote=149&amp;formato=pdf&amp;modelo=foto&amp;titulo=Pend%C3%AAncias+%E2%80%94+DEMANDA+JO%C3%83O+PAULO+%E2%80%94+Tamp%C3%B5es+de+fibra+%C2%B7+N%C3%A3o+fiscalizados+na+for%C3%A7a-tarefa+%C2%B7+MARCELO+%C2%B7+26/11/2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>
+</svg>PDF pendentes</a>
+      <button type="button" class="dc-bt wa" onclick="abrirWhatsApp('lote=149&titulo=Pend%C3%AAncias%20%E2%80%94%20DEMANDA%20JO%C3%83O%20PAULO%20%E2%80%94%20Tamp%C3%B5es%20de%20fibra%20%C2%B7%20N%C3%A3o%20fiscalizados%20na%20for%C3%A7a-tarefa%20%C2%B7%20MARCELO%20%C2%B7%2026/11/2026')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>
+</svg>WhatsApp</button>
+      <a class="dc-bt" href="lote_149.html">Abrir ›</a></div>
+    
+  </article>
+
+  
+  
+  
+  
+  <article class="dc" id="f-MARCELO" data-nat="Drenagem" data-falta="45" data-pct="0" data-parado="2" style="--c:#0A64C2">
+    <div class="dc-cab">
+      <span class="dc-foto tem" style="background-image:url('/static/fiscais/marcelo_wilson.jpg')">M</span>
+      <div class="dc-nome"><b>Marcelo</b>
+        <span>F14 · RPA 5 · Drenagem</span>
+        <br><span class="dc-div" title="O mesmo login do SIGA é usado por mais de uma pessoa. Cada uma tem as próprias demandas.">mesmo login de JOÃO PAULO</span></div>
+    </div>
+    <div class="dc-num"><span class="p">0%</span><span class="f"><b>45</b> faltam de 45</span></div>
+    <div class="dc-barra"><i style="width:0%"></i></div>
+    
+
+
+
+<div class="d7" style="--mx:42">
+  <div class="d7-top"><span>feitos por dia · 7 dias</span>
+    <span class="d7-tot"><b>79</b> no total · média <b>19,8</b>/dia útil</span></div>
+  <div class="d7-g">
+  
+    
+    <div class="d7-c fds" title="dom 06/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">dom</span>
+    </div>
+  
+    
+    <div class="d7-c" title="seg 07/12: 37 feitos">
+      <span class="d7-n">37</span>
+      <span class="d7-b"><i style="height:88%"></i></span>
+      <span class="d7-d">seg</span>
+    </div>
+  
+    
+    <div class="d7-c fds" title="ter 08/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">ter</span>
+    </div>
+  
+    
+    <div class="d7-c topo" title="qua 09/12: 42 feitos">
+      <span class="d7-n">42</span>
+      <span class="d7-b"><i style="height:100%"></i></span>
+      <span class="d7-d">qua</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="qui 10/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">qui</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="sex 11/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sex</span>
+    </div>
+  
+    
+    <div class="d7-c hoje fds" title="sáb 12/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sáb<em>hoje</em></span>
+    </div>
+  
+  </div>
+</div>
+
+    <div class="dc-rod"><span class="dc-st parado">parado há 2 dia(s) útil(eis)</span>
+      <span>1 demanda · último avanço 09/12</span></div>
+    <div class="dc-dem">
+      <a href="lote_170.html" title="DEMANDA MARCELO — tudo o que falta · 11/12"><span>Demanda 11/12</span><span>faltam <b>45</b> · 0%</span></a>
+      
+      
+      
+    </div>
+    
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>DEMANDA MARCELO — tudo o que falta · 11/12</b></span></div>
+
+
+    <div class="dc-bts">
+      <a class="dc-bt esc" target="_blank" href="/demanda/gerar?lote=170&amp;formato=pdf&amp;modelo=foto&amp;titulo=Pend%C3%AAncias+%E2%80%94+DEMANDA+MARCELO+%E2%80%94+tudo+o+que+falta+%C2%B7+11/12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>
+</svg>PDF pendentes</a>
+      <button type="button" class="dc-bt wa" onclick="abrirWhatsApp('lote=170&titulo=Pend%C3%AAncias%20%E2%80%94%20DEMANDA%20MARCELO%20%E2%80%94%20tudo%20o%20que%20falta%20%C2%B7%2011/12')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>
+</svg>WhatsApp</button>
+      <a class="dc-bt" href="lote_170.html">Abrir ›</a></div>
+    
+  </article>
+
+  
+  
+  
+  
+  <article class="dc" id="f-CARLOS-ROBERTO" data-nat="Drenagem" data-falta="40" data-pct="42" data-parado="6" style="--c:#7B4FD6">
+    <div class="dc-cab">
+      <span class="dc-foto tem" style="background-image:url('/static/fiscais/carlos_roberto.jpg')">CR</span>
+      <div class="dc-nome"><b>Carlos Roberto</b>
+        <span>F13 · RPA 3 · Drenagem</span>
+        </div>
+    </div>
+    <div class="dc-num"><span class="p">42%</span><span class="f"><b>40</b> faltam de 69</span></div>
+    <div class="dc-barra"><i style="width:42%"></i></div>
+    
+
+
+
+<div class="d7" style="--mx:1">
+  <div class="d7-top"><span>feitos por dia · 7 dias</span>
+    <span class="d7-tot"><b>0</b> no total</span></div>
+  <div class="d7-g">
+  
+    
+    <div class="d7-c fds" title="dom 06/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">dom</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="seg 07/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">seg</span>
+    </div>
+  
+    
+    <div class="d7-c fds" title="ter 08/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">ter</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="qua 09/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">qua</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="qui 10/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">qui</span>
+    </div>
+  
+    
+    <div class="d7-c zero" title="sex 11/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sex</span>
+    </div>
+  
+    
+    <div class="d7-c hoje fds" title="sáb 12/12: 0 feitos">
+      <span class="d7-n">–</span>
+      <span class="d7-b"><i style="height:0%"></i></span>
+      <span class="d7-d">sáb<em>hoje</em></span>
+    </div>
+  
+  </div>
+</div>
+
+    <div class="dc-rod"><span class="dc-st parado">parado há 6 dia(s) útil(eis)</span>
+      <span>1 demanda · último avanço 02/12</span></div>
+    <div class="dc-dem">
+      <a href="lote_134.html" title="Demanda de Fiscalização · 01/12/2026"><span>Demanda 01/12</span><span>faltam <b>40</b> · 42%</span></a>
+      
+      
+      
+    </div>
+    
+
+<div class="dmj ok"><span class="dmj-txt">Uma demanda só: <b>Demanda de Fiscalização · 01/12/2026</b></span></div>
+
+
+    <div class="dc-bts">
+      <a class="dc-bt esc" target="_blank" href="/demanda/gerar?lote=134&amp;formato=pdf&amp;modelo=foto&amp;titulo=Pend%C3%AAncias+%E2%80%94+Demanda+de+Fiscaliza%C3%A7%C3%A3o+%C2%B7+01/12/2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>
+</svg>PDF pendentes</a>
+      <button type="button" class="dc-bt wa" onclick="abrirWhatsApp('lote=134&titulo=Pend%C3%AAncias%20%E2%80%94%20Demanda%20de%20Fiscaliza%C3%A7%C3%A3o%20%C2%B7%2001/12/2026')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>
+</svg>WhatsApp</button>
+      <a class="dc-bt" href="lote_134.html">Abrir ›</a></div>
+    
+  </article>
+
+</div>
+
+
+
+
+<section class="sd" id="semDemanda">
+  <div class="sd-cab"><div><h2>Fiscais Sem Demanda <span class="sd-n">5</span></h2>
+    <p>Quem está sem lista agora. Crie uma demanda ou acompanhe o que a pessoa faz mesmo sem lista.</p></div>
+    <a class="sd-bt azul" href="/demandas/outro-login#acompanhar">Acompanhar sem lista</a></div>
+  <div class="sd-grade">
+  
+    <article class="sd-c" style="--c:#0A64C2">
+      <div class="sd-top"><span class="dc-foto tem" style="background-image:url('/static/fiscais/jailson_cosmo.jpg')">J</span>
+        <div class="dc-nome"><b>Jaílson</b><span>F07 · RPA 3 · SIGA</span></div></div>
+      <div class="sd-st nada"><b>Sem demanda</b> nenhuma demanda ativa para Jaílson</div>
+      <div class="sd-bts"><a class="dc-bt esc" href="/demanda?pessoa=JA%C3%8DLSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+</svg>Criar demanda</a>
+        <a class="dc-bt" href="/demandas/outro-login?pessoa=JA%C3%8DLSON#acompanhar">Acompanhar</a></div>
+    </article>
+  
+    <article class="sd-c" style="--c:#0B7F8C">
+      <div class="sd-top"><span class="dc-foto tem" style="background-image:url('/static/fiscais/renilson_nascimento.jpg')">R</span>
+        <div class="dc-nome"><b>Renilson</b><span>F10 · RPA 6 · SIGA</span></div></div>
+      <div class="sd-st nada"><b>Sem demanda</b> nenhuma demanda ativa para Renilson</div>
+      <div class="sd-bts"><a class="dc-bt esc" href="/demanda?pessoa=RENILSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+</svg>Criar demanda</a>
+        <a class="dc-bt" href="/demandas/outro-login?pessoa=RENILSON#acompanhar">Acompanhar</a></div>
+    </article>
+  
+    <article class="sd-c" style="--c:#0A64C2">
+      <div class="sd-top"><span class="dc-foto tem" style="background-image:url('/static/fiscais/ronald_guimaraes.jpg')">R</span>
+        <div class="dc-nome"><b>Ronald</b><span>F06 · RPA 1 · SIGA</span></div></div>
+      <div class="sd-st nada"><b>Sem demanda</b> última concluída em 24/11</div>
+      <div class="sd-bts"><a class="dc-bt esc" href="/demanda?pessoa=RONALD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+</svg>Criar demanda</a>
+        <a class="dc-bt" href="/demandas/outro-login?pessoa=RONALD#acompanhar">Acompanhar</a></div>
+    </article>
+  
+    <article class="sd-c" style="--c:#1E7A45">
+      <div class="sd-top"><span class="dc-foto tem" style="background-image:url('/static/fiscais/weldson_allyson.jpg')">W</span>
+        <div class="dc-nome"><b>Weldson</b><span>F09 · RPA 5 · SIGA</span></div></div>
+      <div class="sd-st nada"><b>Sem demanda</b> última concluída em 11/12</div>
+      <div class="sd-bts"><a class="dc-bt esc" href="/demanda?pessoa=WELDSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+</svg>Criar demanda</a>
+        <a class="dc-bt" href="/demandas/outro-login?pessoa=WELDSON#acompanhar">Acompanhar</a></div>
+    </article>
+  
+    <article class="sd-c" style="--c:#B35F00">
+      <div class="sd-top"><span class="dc-foto">W</span>
+        <div class="dc-nome"><b>Wellington</b><span>sem login · RPA 5 · Não mapeado</span></div></div>
+      <div class="sd-st nada"><b>Sem demanda</b> última concluída em 09/12</div>
+      <div class="sd-bts"><a class="dc-bt esc" href="/demanda?pessoa=WELLINGTON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+</svg>Criar demanda</a>
+        <a class="dc-bt" href="/demandas/outro-login?pessoa=WELLINGTON#acompanhar">Acompanhar</a></div>
+    </article>
+  
+  </div>
+</section>
+
+
+<div class="rodape">Painel de Acompanhamento de Fiscais · SIGA-BOT · prazos: Arterial 1/2/3 · Coletora 3/5/7 · Local 5/7/10 dias
+  <div class="rod-vwaj"><img src="static/marca/vwaj_assinatura.png" alt="desenvolvido por VWAJ" title="desenvolvido por VWAJ"></div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<div class="av-fundo" id="avFundo" hidden onclick="if(event.target===this)Avisos.fechar()"><section class="av-modal" role="dialog" aria-modal="true" aria-labelledby="avTit">
+  <header class="av-cab"><div><span class="av-chip">Avisos do dia</span><h2 id="avTit">Ontem e hoje</h2><p id="avPeriodo"></p></div>
+    <button type="button" class="and-x" onclick="Avisos.fechar()" aria-label="Fechar">✕</button></header>
+  <div class="av-corpo" id="avCorpo"><div class="av-carregando">Montando o resumo…</div></div>
+  <footer class="av-rod"><a class="btn" href="desempenho.html" id="avDesemp">Ver no Desempenho</a><a class="btn" href="lotes.html">Demandas</a>
+    <button type="button" class="btn prim" onclick="Avisos.entendi()">Entendi</button></footer>
+</section></div>
+<script>window.PAGINA = "lotes";window.ALAG_MAPA = false;</script>
+<script src="static/avisos.js?v=1796910228" defer></script>
+<script>window.CARTO={key:"",estilo:"light_all",osm:true};window.ESTATICO=true;window.SIGA_URL="https://novosiga.rdmapps.com.br/pt-BR/service_orders/details?q%5Bid_eq%5D={id}";window.SIGA_URL_RESUMO="https://novosiga.rdmapps.com.br/pt-BR/service_orders/summary?q%5Bid_eq%5D={id}";</script>
+<script src="static/painel.js?v=1796910228"></script>
+
+
+
+<script>
+(()=>{
+  const L=document.getElementById("dmfLista"); if(!L) return;
+  const S={nat:"",ord:"falta"};
+  try{ const g=JSON.parse(localStorage.getItem("dmfFiltro")||"{}"); Object.assign(S,g); }catch(e){}
+  function aplicar(){
+    const cs=[...L.children];
+    cs.forEach(c=>c.hidden=!!S.nat && c.dataset.nat!==S.nat);
+    const k={falta:c=>-c.dataset.falta, parado:c=>-c.dataset.parado*1000-c.dataset.falta, pct:c=>-c.dataset.pct}[S.ord];
+    cs.sort((a,b)=>k(a)-k(b)).forEach(c=>L.appendChild(c));
+    document.querySelectorAll("#dmfNat button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.nat));
+    document.querySelectorAll("#dmfOrd button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.ord));
+    try{ localStorage.setItem("dmfFiltro",JSON.stringify(S)); }catch(e){}
+  }
+  document.querySelectorAll("#dmfNat button").forEach(b=>b.onclick=()=>{S.nat=b.dataset.v;aplicar();});
+  document.querySelectorAll("#dmfOrd button").forEach(b=>b.onclick=()=>{S.ord=b.dataset.v;aplicar();});
+  aplicar();
+})();
+</script>
+
+</body>
+</html>

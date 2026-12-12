@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="VWAJ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandas · todas · Norconsult</title>
+<link rel="icon" href="static/logo_n.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/vendor/leaflet.css">
+<link rel="stylesheet" href="static/style.css?v=1796910228">
+<script src="static/vendor/leaflet.js"></script>
+<script src="static/vendor/chart.umd.js"></script>
+</head>
+<body class="estatico pg-lotes">
+
+<header class="topo">
+  <div class="topo-linha">
+    <a class="marca" href="visao_geral.html" style="text-decoration:none">
+      <img src="static/logo_n.png" alt="Norconsult">
+      <div class="t1" title="Painel de Acompanhamento de Fiscais · Norconsult · EMLURB Recife · SIGA">Painel</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="and-selo" style="margin-right:4px" title="Versão simplificada">✦ Simplificado</a>
+      <a href="visao_geral.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>
+</svg>Visão geral</a>
+      <a href="desempenho.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+</svg>Desempenho</a>
+      <a href="monitoramento.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/>
+</svg>Monitoramento</a>
+      <a href="lotes.html" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="m3 5 1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/>
+</svg>Demandas</a>
+      <a href="geovista.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>
+</svg>GeoVista</a>
+      <a href="analises.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+</svg>Análises</a>
+    
+    </nav>
+    
+    <div class="topo-dir">
+      
+      <div class="status-coleta" id="statusColeta"><div class="spin"></div><span id="statusTexto">Coletando…</span></div>
+      <button class="tb-ic av-selo" id="avSelo" type="button" onclick="Avisos.abrir()" aria-label="Avisos do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><i class="av-ponto" id="avPonto" hidden></i><span class="tb-dica">Avisos do dia: ontem e hoje</span></button>
+      
+      
+      <div class="selo-leitura" title="Versão de leitura · coleta geral 12/12/2026 07:02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+</svg><div><b>Leitura</b> · 12/12 07:02</div></div>
+      
+      
+    </div>
+  </div>
+</header>
+<main class="pagina">
+
+
+
+
+<section class="dz-faixa">
+  <div class="dz-frevo" aria-hidden="true"></div>
+  <div class="dz-linha">
+    <div><small>DEMANDAS · COLETA DE 12/12 07:02</small>
+      <h1>Cada fiscal com o que tem para fazer</h1>
+      <p>Todas as demandas ativas: marque várias para excluir, arquivar ou juntar. Aqui também entra o PDF/Excel conferido.</p></div>
+    
+  </div>
+  
+</section>
+<nav class="dz-abas" aria-label="Demandas">
+  <a href="lotes.html" class="">Por fiscal</a>
+  <a href="demandas_rpa.html" class="">Por RPA</a>
+  <a href="demandas_lista.html" class="on">Todas as demandas</a>
+  <a href="demandas_historico.html" class="">Histórico</a>
+  
+</nav>
+
+
+
+
+
+<form method="post" action="/lotes/excluir-varios" id="formTodas" class="dt-card">
+  <input type="hidden" name="voltar" value="/lotes?aba=demanda">
+  <div class="dt-barra">
+    <label class="dt-todas so-local"><input type="checkbox" id="dtTodas" aria-label="Marcar todas"></label>
+    <b>24 demandas ativas</b>
+    <label for="dtQ" class="fz-sr">Pesquisar</label><input id="dtQ" class="dt-q" type="search" placeholder="Pesquisar pessoa, nome ou data…" autocomplete="off">
+    <span class="dt-sel" id="dtSel">nenhuma marcada</span>
+    <button class="dt-bt ver so-local" name="modo" value="selecionados" onclick="return dtConfirma('excluir')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
+</svg>Excluir marcadas</button>
+    <button class="dt-bt so-local" name="modo" value="arquivar_sel" onclick="return dtConfirma('arquivar')">Arquivar marcadas</button>
+  </div>
+  <div id="dtLista">
+  
+    
+    <div class="dt-lin" data-busca="washington demanda de fiscalização · 11/12/2026 11/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="171" aria-label="Marcar Demanda de Fiscalização · 11/12/2026">
+      <span class="dt-av" style="background:#B35F00">W</span>
+      <a class="dt-nome" href="lote_171.html"><b>Washington</b>
+        <small>Demanda de Fiscalização · 11/12/2026 · entregue 11/12 · 17 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:6%;background:#B35F00"></i></div>
+      <span class="dt-pct"><b>6%</b> · faltam 16</span>
+      <span class="dt-st no-ritmo">no ritmo</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="marcelo demanda marcelo — tudo o que falta · 11/12 11/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="170" aria-label="Marcar DEMANDA MARCELO — tudo o que falta · 11/12">
+      <span class="dt-av" style="background:#0A64C2">M</span>
+      <a class="dt-nome" href="lote_170.html"><b>Marcelo</b>
+        <small>DEMANDA MARCELO — tudo o que falta · 11/12 · entregue 11/12 · 45 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:0%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>0%</b> · faltam 45</span>
+      <span class="dt-st a-começar">a começar</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="wellington tampões de fibra - wellington · 09/12/2026 09/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="167" aria-label="Marcar Tampões de Fibra - Wellington · 09/12/2026">
+      <span class="dt-av" style="background:#0A64C2">W</span>
+      <a class="dt-nome" href="lote_167.html"><b>Wellington</b>
+        <small>Tampões de Fibra - Wellington · 09/12/2026 · entregue 09/12 · 42 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="washington demanda · washington · 07/12/2026 07/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="164" aria-label="Marcar Demanda · Washington · 07/12/2026">
+      <span class="dt-av" style="background:#B35F00">W</span>
+      <a class="dt-nome" href="lote_164.html"><b>Washington</b>
+        <small>Demanda · Washington · 07/12/2026 · entregue 07/12 · 98 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#B35F00"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="weldson demanda · weldson · 07/12/2026 07/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="163" aria-label="Marcar Demanda · Weldson · 07/12/2026">
+      <span class="dt-av" style="background:#B3261E">W</span>
+      <a class="dt-nome" href="lote_163.html"><b>Weldson</b>
+        <small>Demanda · Weldson · 07/12/2026 · entregue 07/12 · 105 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#B3261E"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="carlos manoel pendências — demanda de fiscalização · 01/12/2026 · 07/12/2026 07/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="162" aria-label="Marcar Pendências — Demanda de Fiscalização · 01/12/2026 · 07/12/2026">
+      <span class="dt-av" style="background:#B35F00">C</span>
+      <a class="dt-nome" href="lote_162.html"><b>Carlos Manoel</b>
+        <small>Pendências — Demanda de Fiscalização · 01/12/2026 · 07/12/2026 · entregue 07/12 · 40 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:0%;background:#B35F00"></i></div>
+      <span class="dt-pct"><b>0%</b> · faltam 40</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="marcelo pendências — demanda wellington — tampões de fibra · não fiscalizados na força-tarefa · marcelo · 26/11/2026 · 07/12/2026 07/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="160" aria-label="Marcar Pendências — DEMANDA WELLINGTON — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · 07/12/2026">
+      <span class="dt-av" style="background:#0A64C2">M</span>
+      <a class="dt-nome" href="lote_160.html"><b>Marcelo</b>
+        <small>Pendências — DEMANDA WELLINGTON — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · 07/12/2026 · entregue 07/12 · 37 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="marcelo pendências — demanda joão paulo — tampões de fibra · não fiscalizados na força-tarefa · marcelo · 26/11/2026 · 02/12/2026 02/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="152" aria-label="Marcar Pendências — DEMANDA JOÃO PAULO — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · 02/12/2026">
+      <span class="dt-av" style="background:#0A64C2">M</span>
+      <a class="dt-nome" href="lote_152.html"><b>Marcelo</b>
+        <small>Pendências — DEMANDA JOÃO PAULO — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · 02/12/2026 · entregue 02/12 · 80 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:41%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>41%</b> · faltam 47</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="fabio pendências — demanda fabio — tudo o que falta · 02/12 · 02/12/2026 02/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="148" aria-label="Marcar Pendências — DEMANDA FABIO — tudo o que falta · 02/12 · 02/12/2026">
+      <span class="dt-av" style="background:#3F51B5">F</span>
+      <a class="dt-nome" href="lote_148.html"><b>Fabio</b>
+        <small>Pendências — DEMANDA FABIO — tudo o que falta · 02/12 · 02/12/2026 · entregue 02/12 · 105 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:28%;background:#3F51B5"></i></div>
+      <span class="dt-pct"><b>28%</b> · faltam 76</span>
+      <span class="dt-st no-ritmo">no ritmo</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="fabio demanda fabio — tudo o que falta · 02/12 02/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="145" aria-label="Marcar DEMANDA FABIO — tudo o que falta · 02/12">
+      <span class="dt-av" style="background:#3F51B5">F</span>
+      <a class="dt-nome" href="lote_145.html"><b>Fabio</b>
+        <small>DEMANDA FABIO — tudo o que falta · 02/12 · entregue 02/12 · 105 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:28%;background:#3F51B5"></i></div>
+      <span class="dt-pct"><b>28%</b> · faltam 76</span>
+      <span class="dt-st no-ritmo">no ritmo</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="fabio demanda fabio — tudo o que falta · 01/12 01/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="137" aria-label="Marcar DEMANDA FABIO — tudo o que falta · 01/12">
+      <span class="dt-av" style="background:#3F51B5">F</span>
+      <a class="dt-nome" href="lote_137.html"><b>Fabio</b>
+        <small>DEMANDA FABIO — tudo o que falta · 01/12 · entregue 01/12 · 83 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:35%;background:#3F51B5"></i></div>
+      <span class="dt-pct"><b>35%</b> · faltam 54</span>
+      <span class="dt-st no-ritmo">no ritmo</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="carlos roberto demanda de fiscalização · 01/12/2026 01/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="134" aria-label="Marcar Demanda de Fiscalização · 01/12/2026">
+      <span class="dt-av" style="background:#7B4FD6">C</span>
+      <a class="dt-nome" href="lote_134.html"><b>Carlos Roberto</b>
+        <small>Demanda de Fiscalização · 01/12/2026 · entregue 01/12 · 69 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:42%;background:#7B4FD6"></i></div>
+      <span class="dt-pct"><b>42%</b> · faltam 40</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="weldson pendências — demanda weldson — tudo o que falta · 01/12 · 01/12/2026 01/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="133" aria-label="Marcar Pendências — DEMANDA WELDSON — tudo o que falta · 01/12 · 01/12/2026">
+      <span class="dt-av" style="background:#B3261E">W</span>
+      <a class="dt-nome" href="lote_133.html"><b>Weldson</b>
+        <small>Pendências — DEMANDA WELDSON — tudo o que falta · 01/12 · 01/12/2026 · entregue 01/12 · 24 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#B3261E"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="weldson demanda weldson — tudo o que falta · 01/12 01/12">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="132" aria-label="Marcar DEMANDA WELDSON — tudo o que falta · 01/12">
+      <span class="dt-av" style="background:#B3261E">W</span>
+      <a class="dt-nome" href="lote_132.html"><b>Weldson</b>
+        <small>DEMANDA WELDSON — tudo o que falta · 01/12 · entregue 01/12 · 24 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#B3261E"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="joão paulo demanda joão paulo — tampões de fibra · não fiscalizados na força-tarefa · marcelo · 26/11/2026 26/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="149" aria-label="Marcar DEMANDA JOÃO PAULO — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026">
+      <span class="dt-av" style="background:#B35F00">J</span>
+      <a class="dt-nome" href="lote_149.html"><b>João Paulo</b>
+        <small>DEMANDA JOÃO PAULO — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · entregue 26/11 · 80 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:41%;background:#B35F00"></i></div>
+      <span class="dt-pct"><b>41%</b> · faltam 47</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="marcelo tampões de fibra · não fiscalizados na força-tarefa · marcelo · 26/11/2026 26/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="126" aria-label="Marcar Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026">
+      <span class="dt-av" style="background:#0A64C2">M</span>
+      <a class="dt-nome" href="lote_126.html"><b>Marcelo</b>
+        <small>Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · entregue 26/11 · 221 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="ronald tampões de fibra · não fiscalizados na força-tarefa · ronald · 25/11/2026 25/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="120" aria-label="Marcar Tampões de fibra · Não fiscalizados na força-tarefa · RONALD · 25/11/2026">
+      <span class="dt-av" style="background:#3F51B5">R</span>
+      <a class="dt-nome" href="lote_120.html"><b>Ronald</b>
+        <small>Tampões de fibra · Não fiscalizados na força-tarefa · RONALD · 25/11/2026 · entregue 25/11 · 1 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:0%;background:#3F51B5"></i></div>
+      <span class="dt-pct"><b>0%</b> · faltam 1</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="ronald tampões de fibra · fabricante não informado · ronald · 17/11/2026 17/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="99" aria-label="Marcar Tampões de fibra · Fabricante não informado · RONALD · 17/11/2026">
+      <span class="dt-av" style="background:#3F51B5">R</span>
+      <a class="dt-nome" href="lote_99.html"><b>Ronald</b>
+        <small>Tampões de fibra · Fabricante não informado · RONALD · 17/11/2026 · entregue 17/11 · 19 IDs</small></a>
+      <div class="dt-barra-p"><i style="width:95%;background:#3F51B5"></i></div>
+      <span class="dt-pct"><b>95%</b> · faltam 1</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="wellington demanda wellington — pendências — demanda de fiscalização · 04/11/2026 · 16/11/2026 16/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="158" aria-label="Marcar DEMANDA WELLINGTON — Pendências — Demanda de Fiscalização · 04/11/2026 · 16/11/2026">
+      <span class="dt-av" style="background:#0A64C2">W</span>
+      <a class="dt-nome" href="lote_158.html"><b>Wellington</b>
+        <small>DEMANDA WELLINGTON — Pendências — Demanda de Fiscalização · 04/11/2026 · 16/11/2026 · entregue 16/11 · 9 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="joão paulo demanda joão paulo — pendências — demanda de fiscalização · 04/11/2026 · 16/11/2026 16/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="150" aria-label="Marcar DEMANDA JOÃO PAULO — Pendências — Demanda de Fiscalização · 04/11/2026 · 16/11/2026">
+      <span class="dt-av" style="background:#B35F00">J</span>
+      <a class="dt-nome" href="lote_150.html"><b>João Paulo</b>
+        <small>DEMANDA JOÃO PAULO — Pendências — Demanda de Fiscalização · 04/11/2026 · 16/11/2026 · entregue 16/11 · 34 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:53%;background:#B35F00"></i></div>
+      <span class="dt-pct"><b>53%</b> · faltam 16</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="marcelo pendências — demanda de fiscalização · 04/11/2026 · 16/11/2026 16/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="97" aria-label="Marcar Pendências — Demanda de Fiscalização · 04/11/2026 · 16/11/2026">
+      <span class="dt-av" style="background:#0A64C2">M</span>
+      <a class="dt-nome" href="lote_97.html"><b>Marcelo</b>
+        <small>Pendências — Demanda de Fiscalização · 04/11/2026 · 16/11/2026 · entregue 16/11 · 146 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:97%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>97%</b> · faltam 5</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="wellington demanda wellington — demanda de fiscalização · 04/11/2026 04/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="159" aria-label="Marcar DEMANDA WELLINGTON — Demanda de Fiscalização · 04/11/2026">
+      <span class="dt-av" style="background:#0A64C2">W</span>
+      <a class="dt-nome" href="lote_159.html"><b>Wellington</b>
+        <small>DEMANDA WELLINGTON — Demanda de Fiscalização · 04/11/2026 · entregue 04/11 · 9 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:100%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>100%</b> · faltam 0</span>
+      <span class="dt-st concluido">concluído</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="joão paulo demanda joão paulo — demanda de fiscalização · 04/11/2026 04/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="151" aria-label="Marcar DEMANDA JOÃO PAULO — Demanda de Fiscalização · 04/11/2026">
+      <span class="dt-av" style="background:#B35F00">J</span>
+      <a class="dt-nome" href="lote_151.html"><b>João Paulo</b>
+        <small>DEMANDA JOÃO PAULO — Demanda de Fiscalização · 04/11/2026 · entregue 04/11 · 34 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:53%;background:#B35F00"></i></div>
+      <span class="dt-pct"><b>53%</b> · faltam 16</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+    
+    <div class="dt-lin" data-busca="marcelo demanda de fiscalização · 04/11/2026 04/11">
+      <input type="checkbox" class="dt-ck so-local" name="lote" value="44" aria-label="Marcar Demanda de Fiscalização · 04/11/2026">
+      <span class="dt-av" style="background:#0A64C2">M</span>
+      <a class="dt-nome" href="lote_44.html"><b>Marcelo</b>
+        <small>Demanda de Fiscalização · 04/11/2026 · entregue 04/11 · 175 IDs · <i class="dt-tag">dividida</i></small></a>
+      <div class="dt-barra-p"><i style="width:97%;background:#0A64C2"></i></div>
+      <span class="dt-pct"><b>97%</b> · faltam 5</span>
+      <span class="dt-st parado">parado</span>
+      <span></span>
+    </div>
+  
+  </div>
+  <div class="dt-rod">Marque e exclua de uma vez as demandas criadas por engano (pede confirmação; não mexe no SIGA).
+    <details><summary>11 arquivada(s)</summary><div class="dt-arq">
+      <label><input type="checkbox" class="dt-ck so-local" name="lote" value="138"> <a href="lote_138.html">Pendências — DEMANDA FABIO — tudo o que falta · 01/12 · 01/12/2026</a> <small>entregue 01/12/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="124"> <a href="lote_124.html">Demanda de Fiscalização · 25/11/2026</a> <small>entregue 25/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="123"> <a href="lote_123.html">Demanda de Fiscalização · 25/11/2026</a> <small>entregue 25/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="116"> <a href="lote_116.html">Tampões de fibra · Fabricante não informado · WELLINGTON · 25/11/2026</a> <small>entregue 25/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="112"> <a href="lote_112.html">Carlos Roberto</a> <small>entregue 20/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="111"> <a href="lote_111.html">Carlos Roberto</a> <small>entregue 20/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="87"> <a href="lote_87.html">Demanda de Fiscalização · INSPETOR · 16/11/2026</a> <small>entregue 16/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="86"> <a href="lote_86.html">Demanda de Fiscalização · INSPECTOR · 16/11/2026</a> <small>entregue 16/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="85"> <a href="lote_85.html">Demanda de Fiscalização · FABIO · 16/11/2026</a> <small>entregue 16/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="78"> <a href="lote_78.html">Demanda de Fiscalização · 13/11/2026</a> <small>entregue 13/11/2026</small></label><label><input type="checkbox" class="dt-ck so-local" name="lote" value="67"> <a href="lote_67.html">DEMANDA FABIO — Demanda de Fiscalização · 11/11/2026</a> <small>entregue 11/11/2026</small></label>
+      <button class="dt-bt so-local" name="modo" value="arquivados" onclick="return confirm('Excluir as 11 demanda(s) arquivada(s)?')">Excluir todas as arquivadas</button></div></details>
+  </div>
+</form>
+
+
+<section class="dt-card" style="margin-top:14px">
+  <div class="dt-barra"><b>Conferências do GeoVista e de ocorrências</b></div>
+  
+  <a class="dt-lin dt-gv" href="geovista_3.html"><span class="dt-av" style="background:#5B2FC2">G</span>
+    <span class="dt-nome"><b>RPA 6 - GEOVISTA</b><small>GeoVista · conferida 27/11 · 34 OS</small></span>
+    <div class="dt-barra-p"><i style="width:0%;background:#5B2FC2"></i></div><span class="dt-pct"><b>0%</b> · faltam 34</span><span></span><span></span></a>
+  <a class="dt-lin dt-gv" href="geovista_2.html"><span class="dt-av" style="background:#5B2FC2">G</span>
+    <span class="dt-nome"><b>RPA3 - OS EM ANDAMENTO</b><small>GeoVista · entregue 14/10 · 222 OS</small></span>
+    <div class="dt-barra-p"><i style="width:57%;background:#5B2FC2"></i></div><span class="dt-pct"><b>57%</b> · faltam 96</span><span></span><span></span></a>
+  <a class="dt-lin dt-gv" href="geovista_1.html"><span class="dt-av" style="background:#5B2FC2">G</span>
+    <span class="dt-nome"><b>RPA2 - OS EM ANDAMENTO</b><small>GeoVista · entregue 13/10 · 74 OS</small></span>
+    <div class="dt-barra-p"><i style="width:38%;background:#5B2FC2"></i></div><span class="dt-pct"><b>38%</b> · faltam 46</span><span></span><span></span></a>
+  
+  <a class="dt-lin dt-gv" href="/ocorrencias/6"><span class="dt-av" style="background:#15803D">O</span>
+    <span class="dt-nome"><b>GeoVista sem ID no SIGA - 23-10-2026</b><small>ocorrências · entregue 23/10/2026</small></span>
+    <span></span><span class="dt-pct"><b>30</b> ocorrência(s)</span><span></span><span></span></a>
+  <a class="dt-lin dt-gv" href="/ocorrencias/5"><span class="dt-av" style="background:#15803D">O</span>
+    <span class="dt-nome"><b>GeoVista sem ID no SIGA - 23-10-2026</b><small>ocorrências · entregue 23/10/2026</small></span>
+    <span></span><span class="dt-pct"><b>109</b> ocorrência(s)</span><span></span><span></span></a>
+</section>
+
+
+<details class="dt-card dt-conf so-local" id="conferir">
+  <summary><b>Conferir PDF/Excel enviado</b> <span>— quando o fiscal recebeu uma demanda que não está aqui (o PDF foi feito fora do painel, por exemplo)</span></summary>
+  <form method="post" action="/conferir" enctype="multipart/form-data" class="dt-conf-f">
+    <label>Arquivo da demanda (PDF ou Excel)<input type="file" name="arquivo" accept=".pdf,.xlsx,.xls,.csv" required></label>
+    <label>Entregue em<input type="date" name="data"><small>em branco = data lida do próprio PDF</small></label>
+    <label>Nome (opcional)<input type="text" name="nome" placeholder="ex.: Casa Amarela · refiscalizar · Carlos"></label>
+    <label>Planilha complementar do SIGA (opcional)<input type="file" name="complementar" accept=".xlsx,.xls"></label>
+    <button class="dt-bt ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+</svg>Conferir</button>
+  </form>
+  <p class="dt-rod" style="margin:0">A demanda gerada pelo painel já entra sozinha nesta lista. Reenviar o mesmo PDF não duplica: abre a demanda existente. <a href="/conferir">Ver a tela completa do Conferir ›</a></p>
+</details>
+
+<div class="rodape">Painel de Acompanhamento de Fiscais · SIGA-BOT · prazos: Arterial 1/2/3 · Coletora 3/5/7 · Local 5/7/10 dias
+  <div class="rod-vwaj"><img src="static/marca/vwaj_assinatura.png" alt="desenvolvido por VWAJ" title="desenvolvido por VWAJ"></div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<div class="av-fundo" id="avFundo" hidden onclick="if(event.target===this)Avisos.fechar()"><section class="av-modal" role="dialog" aria-modal="true" aria-labelledby="avTit">
+  <header class="av-cab"><div><span class="av-chip">Avisos do dia</span><h2 id="avTit">Ontem e hoje</h2><p id="avPeriodo"></p></div>
+    <button type="button" class="and-x" onclick="Avisos.fechar()" aria-label="Fechar">✕</button></header>
+  <div class="av-corpo" id="avCorpo"><div class="av-carregando">Montando o resumo…</div></div>
+  <footer class="av-rod"><a class="btn" href="desempenho.html" id="avDesemp">Ver no Desempenho</a><a class="btn" href="lotes.html">Demandas</a>
+    <button type="button" class="btn prim" onclick="Avisos.entendi()">Entendi</button></footer>
+</section></div>
+<script>window.PAGINA = "lotes";window.ALAG_MAPA = false;</script>
+<script src="static/avisos.js?v=1796910228" defer></script>
+<script>window.CARTO={key:"",estilo:"light_all",osm:true};window.ESTATICO=true;window.SIGA_URL="https://novosiga.rdmapps.com.br/pt-BR/service_orders/details?q%5Bid_eq%5D={id}";window.SIGA_URL_RESUMO="https://novosiga.rdmapps.com.br/pt-BR/service_orders/summary?q%5Bid_eq%5D={id}";</script>
+<script src="static/painel.js?v=1796910228"></script>
+
+
+
+<script>
+(function () {
+  const cks = () => [...document.querySelectorAll("#dtLista .dt-ck")];
+  const marcadas = () => [...document.querySelectorAll(".dt-ck:checked")];
+  const t = document.getElementById("dtTodas"), sel = document.getElementById("dtSel");
+  function conta() { const n = marcadas().length; sel.textContent = n ? n + " marcada" + (n > 1 ? "s" : "") : "nenhuma marcada"; sel.classList.toggle("on", !!n); }
+  document.addEventListener("change", (e) => { if (e.target.classList.contains("dt-ck")) conta(); });
+  if (t) t.addEventListener("change", () => { cks().forEach((c) => { if (!c.closest(".dt-lin").hidden) c.checked = t.checked; }); conta(); });
+  window.dtConfirma = (o) => { const n = marcadas().length; if (!n) { toast("Marque ao menos uma demanda."); return false; }
+    return confirm(o === "excluir" ? `Excluir ${n} demanda(s)?\n\nSomem do painel. Se alguma for uma demanda unida, as antigas que ela juntou também são apagadas. Nada muda no SIGA.` : `Arquivar ${n} demanda(s)?\n\nSaem das ativas e ficam no histórico.`); };
+  const q = document.getElementById("dtQ");
+  if (q) q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); document.querySelectorAll("#dtLista .dt-lin").forEach((l) => l.hidden = !!v && !l.dataset.busca.includes(v)); });
+  if (location.hash === "#conferir") document.getElementById("conferir").open = true;
+  conta();
+})();
+</script>
+
+</body>
+</html>

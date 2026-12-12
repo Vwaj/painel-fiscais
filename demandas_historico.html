@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="VWAJ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandas · histórico · Norconsult</title>
+<link rel="icon" href="static/logo_n.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/vendor/leaflet.css">
+<link rel="stylesheet" href="static/style.css?v=1796910228">
+<script src="static/vendor/leaflet.js"></script>
+<script src="static/vendor/chart.umd.js"></script>
+</head>
+<body class="estatico pg-lotes">
+
+<header class="topo">
+  <div class="topo-linha">
+    <a class="marca" href="visao_geral.html" style="text-decoration:none">
+      <img src="static/logo_n.png" alt="Norconsult">
+      <div class="t1" title="Painel de Acompanhamento de Fiscais · Norconsult · EMLURB Recife · SIGA">Painel</div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="and-selo" style="margin-right:4px" title="Versão simplificada">✦ Simplificado</a>
+      <a href="visao_geral.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>
+</svg>Visão geral</a>
+      <a href="desempenho.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+</svg>Desempenho</a>
+      <a href="monitoramento.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/>
+</svg>Monitoramento</a>
+      <a href="lotes.html" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="m3 5 1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/>
+</svg>Demandas</a>
+      <a href="geovista.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>
+</svg>GeoVista</a>
+      <a href="analises.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+</svg>Análises</a>
+    
+    </nav>
+    
+    <div class="topo-dir">
+      
+      <div class="status-coleta" id="statusColeta"><div class="spin"></div><span id="statusTexto">Coletando…</span></div>
+      <button class="tb-ic av-selo" id="avSelo" type="button" onclick="Avisos.abrir()" aria-label="Avisos do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><i class="av-ponto" id="avPonto" hidden></i><span class="tb-dica">Avisos do dia: ontem e hoje</span></button>
+      
+      
+      <div class="selo-leitura" title="Versão de leitura · coleta geral 12/12/2026 07:02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+</svg><div><b>Leitura</b> · 12/12 07:02</div></div>
+      
+      
+    </div>
+  </div>
+</header>
+<main class="pagina">
+
+
+
+
+<section class="dz-faixa">
+  <div class="dz-frevo" aria-hidden="true"></div>
+  <div class="dz-linha">
+    <div><small>DEMANDAS · COLETA DE 12/12 07:02</small>
+      <h1>Cada fiscal com o que tem para fazer</h1>
+      <p>Como cada um tem fechado as demandas: últimas demandas por fiscal, por RPA e os IDs feitos por dia.</p></div>
+    
+  </div>
+  
+</section>
+<nav class="dz-abas" aria-label="Demandas">
+  <a href="lotes.html" class="">Por fiscal</a>
+  <a href="demandas_rpa.html" class="">Por RPA</a>
+  <a href="demandas_lista.html" class="">Todas as demandas</a>
+  <a href="demandas_historico.html" class="on">Histórico</a>
+  
+</nav>
+
+
+<div class="dz-ctrl">
+  <div class="dz-fts"><a class="dz-ft" href="demandas_historico.html">7 dias</a><a class="dz-ft on" href="demandas_historico.html">30 dias</a><a class="dz-ft" href="demandas_historico.html">90 dias</a></div>
+  <span style="font-size:12.5px;color:var(--suave)">Clique numa barra para abrir a demanda.</span>
+</div>
+
+<div class="ho-kpis">
+  <div style="background:linear-gradient(135deg,#16A34A,#0F766E)"><span>Demandas concluídas</span><b>19</b><small>nos últimos 30 dias</small></div>
+  <div style="background:linear-gradient(135deg,#2563EB,#7C3AED)"><span>Tempo médio para fechar</span><b>5,3 d</b><small>dias úteis da entrega ao último ID</small></div>
+  <div style="background:linear-gradient(135deg,#BE185D,#DB2777)"><span>IDs feitos por dia útil</span><b>46,0</b><small>média das demandas ativas</small></div>
+  <div style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#2A1A00"><span>Fecha mais rápido</span><b>Washington · 3,0 d</b><small>média de dias úteis</small></div>
+</div>
+<div class="ho-duas">
+  <section class="card ho-card">
+    <h2>Últimas demandas por fiscal</h2><p>Cada barrinha é uma demanda concluída; o comprimento é o número de dias úteis para fechar (verde rápido → vermelho lento).</p>
+    <div class="ho-ln"><b>Washington</b>
+      <div class="ho-pil"><a href="#" title="Demanda · Washington · 07/12/2026 · 98 IDs · 3 dia(s) útil(eis)" style="width:27px;background:#16A34A"></a></div>
+      <span>média <b>3,0 d</b> · 1</span></div>
+    <div class="ho-ln"><b>Fabio</b>
+      <div class="ho-pil"><a href="#" title="Demanda de Fiscalização · 25/11/2026 · 18 IDs · 3 dia(s) útil(eis)" style="width:27px;background:#16A34A"></a><a href="#" title="Demanda de Fiscalização · 25/11/2026 · 23 IDs · 4 dia(s) útil(eis)" style="width:36px;background:#16A34A"></a><a href="#" title="DEMANDA FABIO — tudo o que falta · 01/12 · 5 IDs · 1 dia(s) útil(eis)" style="width:10px;background:#16A34A"></a><a href="#" title="Pendências — DEMANDA FABIO — tudo o que falta · 01/12 · 01/12/2026 · 5 IDs · 1 dia(s) útil(eis)" style="width:10px;background:#16A34A"></a><a href="#" title="Demanda de Fiscalização · FABIO · 16/11/2026 · 19 IDs · 11 dia(s) útil(eis)" style="width:99px;background:#DC2626"></a></div>
+      <span>média <b>4,0 d</b> · 5</span></div>
+    <div class="ho-ln"><b>Weldson</b>
+      <div class="ho-pil"><a href="#" title="DEMANDA WELDSON — tudo o que falta · 01/12 · 24 IDs · 5 dia(s) útil(eis)" style="width:45px;background:#84CC16"></a><a href="#" title="Demanda · Weldson · 07/12/2026 · 105 IDs · 4 dia(s) útil(eis)" style="width:36px;background:#16A34A"></a></div>
+      <span>média <b>4,5 d</b> · 2</span></div>
+    <div class="ho-ln"><b>Marcelo</b>
+      <div class="ho-pil"><a href="#" title="DEMANDA MARCELO · 26 IDs · 8 dia(s) útil(eis)" style="width:72px;background:#F59E0B"></a><a href="#" title="DEMANDA MARCELO · 37 IDs · 7 dia(s) útil(eis)" style="width:63px;background:#84CC16"></a><a href="#" title="DEMANDA MARCELO · 179 IDs · 4 dia(s) útil(eis)" style="width:36px;background:#16A34A"></a><a href="#" title="Pendências — DEMANDA WELLINGTON — Tampões de fibra · Não fiscalizados na força-tarefa · MARCELO · 26/11/2026 · 07/12/2026 · 28 IDs · 1 dia(s) útil(eis)" style="width:10px;background:#16A34A"></a></div>
+      <span>média <b>5,0 d</b> · 4</span></div>
+    <div class="ho-ln"><b>Ronald</b>
+      <div class="ho-pil"><a href="#" title="Tampões de fibra · Fabricante não informado · RONALD · 17/11/2026 · 18 IDs · 5 dia(s) útil(eis)" style="width:45px;background:#84CC16"></a><a href="#" title="Demanda de Fiscalização · 13/11/2026 · 35 IDs · 8 dia(s) útil(eis)" style="width:72px;background:#F59E0B"></a></div>
+      <span>média <b>6,5 d</b> · 2</span></div>
+    <div class="ho-ln"><b>Carlos Manoel</b>
+      <div class="ho-pil"><a href="#" title="Carlos Roberto · 97 IDs · 7 dia(s) útil(eis)" style="width:63px;background:#84CC16"></a><a href="#" title="Carlos Roberto · 97 IDs · 7 dia(s) útil(eis)" style="width:63px;background:#84CC16"></a></div>
+      <span>média <b>7,0 d</b> · 2</span></div>
+    <div class="ho-ln"><b>Wellington</b>
+      <div class="ho-pil"><a href="#" title="Tampões de fibra · Fabricante não informado · WELLINGTON · 25/11/2026 · 4 IDs · 6 dia(s) útil(eis)" style="width:54px;background:#84CC16"></a><a href="#" title="DEMANDA WELLINGTON · 9 IDs · 15 dia(s) útil(eis)" style="width:135px;background:#DC2626"></a><a href="#" title="Tampões de Fibra - Wellington · 09/12/2026 · 42 IDs · 1 dia(s) útil(eis)" style="width:10px;background:#16A34A"></a></div>
+      <span>média <b>7,3 d</b> · 3</span></div>
+    
+  </section>
+  <section class="card ho-card">
+    <h2>Por RPA</h2><p>IDs demandados no período (claro) × já feitos (escuro).</p>
+    
+    <div class="ho-rpa"><b style="color:#4F46E5">RPA 1</b>
+      <div class="ho-rb" title="71 de 73"><i style="background:#4F46E5;opacity:.18;width:100%"></i><i style="background:#4F46E5;width:97%"></i></div>
+      <span><b>97%</b> · 71/73</span></div>
+    
+    <div class="ho-rpa"><b style="color:#0891B2">RPA 2</b>
+      <div class="ho-rb" title="157 de 403"><i style="background:#0891B2;opacity:.18;width:100%"></i><i style="background:#0891B2;width:39%"></i></div>
+      <span><b>39%</b> · 157/403</span></div>
+    
+    <div class="ho-rpa"><b style="color:#DB2777">RPA 3</b>
+      <div class="ho-rb" title="223 de 263"><i style="background:#DB2777;opacity:.18;width:100%"></i><i style="background:#DB2777;width:85%"></i></div>
+      <span><b>85%</b> · 223/263</span></div>
+    
+    <div class="ho-rpa"><b style="color:#EA580C">RPA 4</b>
+      <div class="ho-rb" title="318 de 444"><i style="background:#EA580C;opacity:.18;width:100%"></i><i style="background:#EA580C;width:72%"></i></div>
+      <span><b>72%</b> · 318/444</span></div>
+    
+    <div class="ho-rpa"><b style="color:#059669">RPA 5</b>
+      <div class="ho-rb" title="990 de 1040"><i style="background:#059669;opacity:.18;width:100%"></i><i style="background:#059669;width:95%"></i></div>
+      <span><b>95%</b> · 990/1.040</span></div>
+    
+    <div class="ho-rpa"><b style="color:#7C3AED">RPA 6</b>
+      <div class="ho-rb" title="4 de 4"><i style="background:#7C3AED;opacity:.18;width:100%"></i><i style="background:#7C3AED;width:100%"></i></div>
+      <span><b>100%</b> · 4/4</span></div>
+    
+  </section>
+</div>
+<section class="card ho-card">
+  <h2>IDs das demandas feitos por dia</h2><p>Toda a equipe. Dia útil sem nada aparece em vermelho; fim de semana e feriado em cinza.</p>
+  <div class="ho-dias" style="grid-template-columns:repeat(31,minmax(0,1fr))">
+    <div class="ho-d" title="12/11: 0"><span></span><i style="height:4px;background:#FCA5A5"></i><small>12</small></div><div class="ho-d" title="13/11: 0"><span></span><i style="height:4px;background:#FCA5A5"></i><small>13</small></div><div class="ho-d" title="14/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>14</small></div><div class="ho-d" title="15/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>15</small></div><div class="ho-d" title="16/11: 0"><span></span><i style="height:4px;background:#FCA5A5"></i><small>16</small></div><div class="ho-d" title="17/11: 0"><span></span><i style="height:4px;background:#FCA5A5"></i><small>17</small></div><div class="ho-d" title="18/11: 10"><span>10</span><i style="height:7px;background:#BE185D"></i><small>18</small></div><div class="ho-d" title="19/11: 24"><span>24</span><i style="height:17px;background:#BE185D"></i><small>19</small></div><div class="ho-d" title="20/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>20</small></div><div class="ho-d" title="21/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>21</small></div><div class="ho-d" title="22/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>22</small></div><div class="ho-d" title="23/11: 1"><span>1</span><i style="height:4px;background:#BE185D"></i><small>23</small></div><div class="ho-d" title="24/11: 14"><span>14</span><i style="height:10px;background:#BE185D"></i><small>24</small></div><div class="ho-d" title="25/11: 6"><span>6</span><i style="height:4px;background:#BE185D"></i><small>25</small></div><div class="ho-d" title="26/11: 38"><span>38</span><i style="height:26px;background:#BE185D"></i><small>26</small></div><div class="ho-d" title="27/11: 109"><span>109</span><i style="height:75px;background:#BE185D"></i><small>27</small></div><div class="ho-d" title="28/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>28</small></div><div class="ho-d" title="29/11: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>29</small></div><div class="ho-d" title="30/11: 71"><span>71</span><i style="height:49px;background:#BE185D"></i><small>30</small></div><div class="ho-d" title="01/12: 100"><span>100</span><i style="height:69px;background:#BE185D"></i><small>01</small></div><div class="ho-d" title="02/12: 133"><span>133</span><i style="height:92px;background:#BE185D"></i><small>02</small></div><div class="ho-d" title="03/12: 41"><span>41</span><i style="height:28px;background:#BE185D"></i><small>03</small></div><div class="ho-d" title="04/12: 0"><span></span><i style="height:4px;background:#FCA5A5"></i><small>04</small></div><div class="ho-d" title="05/12: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>05</small></div><div class="ho-d" title="06/12: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>06</small></div><div class="ho-d" title="07/12: 104"><span>104</span><i style="height:72px;background:#BE185D"></i><small>07</small></div><div class="ho-d" title="08/12: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>08</small></div><div class="ho-d" title="09/12: 188"><span>188</span><i style="height:130px;background:#BE185D"></i><small>09</small></div><div class="ho-d" title="10/12: 58"><span>58</span><i style="height:40px;background:#BE185D"></i><small>10</small></div><div class="ho-d" title="11/12: 23"><span>23</span><i style="height:16px;background:#BE185D"></i><small>11</small></div><div class="ho-d" title="12/12: 0"><span></span><i style="height:4px;background:#E5E7EB"></i><small>12</small></div>
+  </div>
+</section>
+
+
+<div class="rodape">Painel de Acompanhamento de Fiscais · SIGA-BOT · prazos: Arterial 1/2/3 · Coletora 3/5/7 · Local 5/7/10 dias
+  <div class="rod-vwaj"><img src="static/marca/vwaj_assinatura.png" alt="desenvolvido por VWAJ" title="desenvolvido por VWAJ"></div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<div class="av-fundo" id="avFundo" hidden onclick="if(event.target===this)Avisos.fechar()"><section class="av-modal" role="dialog" aria-modal="true" aria-labelledby="avTit">
+  <header class="av-cab"><div><span class="av-chip">Avisos do dia</span><h2 id="avTit">Ontem e hoje</h2><p id="avPeriodo"></p></div>
+    <button type="button" class="and-x" onclick="Avisos.fechar()" aria-label="Fechar">✕</button></header>
+  <div class="av-corpo" id="avCorpo"><div class="av-carregando">Montando o resumo…</div></div>
+  <footer class="av-rod"><a class="btn" href="desempenho.html" id="avDesemp">Ver no Desempenho</a><a class="btn" href="lotes.html">Demandas</a>
+    <button type="button" class="btn prim" onclick="Avisos.entendi()">Entendi</button></footer>
+</section></div>
+<script>window.PAGINA = "lotes";window.ALAG_MAPA = false;</script>
+<script src="static/avisos.js?v=1796910228" defer></script>
+<script>window.CARTO={key:"",estilo:"light_all",osm:true};window.ESTATICO=true;window.SIGA_URL="https://novosiga.rdmapps.com.br/pt-BR/service_orders/details?q%5Bid_eq%5D={id}";window.SIGA_URL_RESUMO="https://novosiga.rdmapps.com.br/pt-BR/service_orders/summary?q%5Bid_eq%5D={id}";</script>
+<script src="static/painel.js?v=1796910228"></script>
+
+
+
+</body>
+</html>
