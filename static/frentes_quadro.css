@@ -1,0 +1,35 @@
+/* v83 · Quadro do mês das frentes (página e exportação) */
+.fq{--fq-ink:#0B2540;--fq-mu:#5B6E85;--fq-azul:#0B5CD5;font-family:Inter,system-ui,sans-serif}
+.fq-t{width:100%;border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.fq-t th,.fq-t td{text-align:center;padding:0}
+.fq-sem th{font:700 11px Inter,sans-serif;color:#64748B;letter-spacing:.04em;padding:2px 0 4px;border-bottom:3px solid #CBD5E1}
+.fq-sem th.par{border-bottom-color:#94A3B8}
+.fq-sem th:first-child,.fq-sem th:last-child{border-bottom:0}
+.fq-dias th{padding:6px 0 7px;border-radius:9px;background:#F1F5F9;color:var(--fq-ink)}
+.fq-dias th b{display:block;font:800 14px/1.1 Jakarta,Inter,sans-serif}.fq-dias th small{display:block;font:600 10px Inter,sans-serif;color:#64748B}
+.fq-dias th.sabado,.fq-dias th.domingo{background:#E2E8F0}.fq-dias th.feriado{background:#FDE2E4;color:#B4232A}.fq-dias th.feriado small{color:#B4232A}
+.fq-dias th.fut{opacity:.55}
+.fq-rpa{width:54px;text-align:left!important}.fq-emp{width:104px}.fq-tot{width:72px}
+.fq-dias th.fq-rpa,.fq-dias th.fq-emp,.fq-dias th.fq-tot{background:none;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.fq-rw{display:flex;align-items:center;gap:8px;padding:2px 0;white-space:nowrap;overflow:hidden}
+.fq-n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 15px Jakarta,Inter,sans-serif;flex:none}
+.fq-bn{font:600 12.5px Inter,sans-serif;color:var(--fq-mu)}
+.fq-e{display:inline-block;font:800 10.5px Inter,sans-serif;letter-spacing:.01em;padding:5px 6px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.fq-c{height:36px;border-radius:9px;font:700 14px Jakarta,Inter,sans-serif;color:#334155;background:#F8FAFC}
+.fq-c.num{background:color-mix(in srgb,var(--fq-azul) var(--f),#fff);color:var(--fq-ink)}
+.fq-c.num.forte{color:#fff}
+.fq-c.fds{background:#EEF2F6;color:#DC2626;font-weight:800}
+.fq-c.fer{background:#FDE2E4;color:#B4232A;font-weight:800}
+.fq-c.sem{background:#FFEDD5;color:#C2410C;font-weight:800}
+.fq-c.pend{background:#fff;border:1px dashed #CBD5E1;color:#94A3B8}
+.fq-c.fut{background:repeating-linear-gradient(135deg,#F1F5F9 0 5px,#fff 5px 10px);border:1px dashed #E2E8F0}
+td.fq-tot{background:#0B2540;color:#fff;border-radius:10px;font:800 15px Jakarta,Inter,sans-serif}
+.fq-soma td{height:30px;font:800 12.5px Jakarta,Inter,sans-serif;color:var(--fq-ink);background:#E8EEF7;border-radius:8px}
+.fq-soma td:first-child{text-align:left;padding-left:10px;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;background:none}
+.fq-soma td.fut{background:#F8FAFC}
+.fq-soma td.fq-tot{background:#F59E0B;color:#1F1300}
+.fq-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:12.5px;color:var(--fq-mu)}
+.fq-leg i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;margin-right:6px;vertical-align:-5px;font:800 11px Inter,sans-serif;font-style:normal}
+.lg-num{background:linear-gradient(90deg,#DCE8FB,#0B5CD5)}.lg-fds{background:#EEF2F6;color:#DC2626;margin-right:2px!important}
+.lg-fer{background:#FDE2E4;color:#B4232A}.lg-sem{background:#FFEDD5;color:#C2410C}
+.lg-fut{background:repeating-linear-gradient(135deg,#F1F5F9 0 4px,#fff 4px 8px);border:1px dashed #CBD5E1}

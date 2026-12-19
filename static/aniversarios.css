@@ -1,0 +1,70 @@
+/* v92 · Aniversários — VWAJ 2026 */
+.an-foto{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:#FCE7F0;color:#BE185D;font:800 18px Inter,sans-serif}
+.an-foto.g{width:170px;height:170px;font-size:54px;border:6px solid #fff;box-shadow:0 14px 34px -12px #7a1036aa}
+.an-foto.m{width:92px;height:92px;font-size:28px;margin:4px auto 10px;border:4px solid #fff;box-shadow:0 6px 16px -8px #0005}
+.an-foto.p{width:42px;height:42px;font-size:14px}
+
+.an-hoje{position:relative;overflow:hidden;display:flex;gap:32px;align-items:center;margin:0 0 18px;padding:30px 34px;border-radius:26px;color:#fff;
+  background:radial-gradient(120% 140% at 0% 0%,#F472B6 0,#E0457B 40%,#C2185B 70%,#F59E0B 130%)}
+.an-hoje-foto{position:relative;flex:none}
+.an-bolo{position:absolute;right:-6px;bottom:4px;font-size:44px;filter:drop-shadow(0 4px 6px #0004);animation:anPula 1.6s ease-in-out infinite}
+@keyframes anPula{50%{transform:translateY(-8px) rotate(-6deg)}}
+.an-hoje-txt{position:relative;flex:1;min-width:0}
+.an-chip{display:inline-block;background:#ffffff2e;border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font:700 13px Inter,sans-serif;letter-spacing:.02em}
+.an-hoje h2{font:800 34px/1.1 "Plus Jakarta Sans",Inter,sans-serif;margin:12px 0 4px;color:#fff}
+.an-hoje p{margin:0 0 16px;font-size:16px;opacity:.92}
+.an-msg{background:#ffffff1f;border:1px solid #ffffff40;border-radius:16px;padding:12px}
+.an-msg textarea{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:10px 12px;font:15px/1.45 Inter,sans-serif;color:#3B0A1E;resize:vertical;background:#fff}
+.an-msg-bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.an-bt{border:0;cursor:pointer;text-decoration:none;font:700 14.5px Inter,sans-serif;padding:11px 18px;border-radius:999px;background:#fff;color:#BE185D}
+.an-bt.zap{background:#16A34A;color:#fff}
+.an-bt:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.an-conf{position:absolute;inset:0;pointer-events:none}
+.an-conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:.85;animation:anCai linear infinite}
+@keyframes anCai{to{transform:translateY(420px) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.an-conf,.an-bolo{animation:none;display:none}}
+@media (max-width:760px){.an-hoje{flex-direction:column;text-align:center;padding:24px}.an-msg-bts{justify-content:center}.an-hoje h2{font-size:26px}}
+
+.an-sem-lista{display:flex;flex-wrap:wrap;gap:12px}
+.an-sem-it{display:flex;gap:12px;align-items:center;padding:10px 16px 10px 10px;border-radius:999px;background:#FFF5F9;border:1px solid #F9D3E2}
+.an-sem-it b{display:block;font-size:15px}.an-sem-it small{color:var(--suave,#64748B);font-size:12.5px}
+
+.an-meses{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.an-meses a{position:relative;text-decoration:none;font:700 14px Inter,sans-serif;color:#475569;padding:9px 16px;border-radius:999px;background:#F1F5F9;border:2px solid transparent}
+.an-meses a.atual{border-color:#F9D3E2}
+.an-meses a.on{background:#E0457B;color:#fff}
+.an-meses a i{font-style:normal;margin-left:6px;font-size:11.5px;background:#fff;color:#BE185D;border-radius:999px;padding:1px 7px}
+.an-meses a.on i{background:#ffffff33;color:#fff}
+
+.an-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.an-carta{position:relative;text-align:center;padding:16px 14px 14px;border-radius:20px;background:#fff;border:1px solid #EEF2F7;box-shadow:0 4px 14px -10px #0003;transition:.15s}
+.an-carta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px #0004}
+.an-carta.hoje{background:linear-gradient(160deg,#FFF0F6,#FFF7E6);border-color:#F472B6;box-shadow:0 10px 30px -14px #E0457B}
+.an-carta.passou{opacity:.55}
+.an-dia{position:absolute;top:12px;left:12px;display:grid;line-height:1;text-align:center}
+.an-dia b{font:800 22px "Plus Jakarta Sans",Inter,sans-serif;color:#BE185D}.an-dia small{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.04em}
+.an-carta h4{margin:0;font:800 16px Inter,sans-serif}
+.an-carta p{margin:2px 0 10px;font-size:12.5px;color:#64748B}
+.an-quando{display:inline-block;font:700 12.5px Inter,sans-serif;padding:4px 10px;border-radius:999px;background:#FCE7F0;color:#BE185D}
+.an-carta.passou .an-quando{background:#F1F5F9;color:#64748B}
+.an-vazio{color:#64748B;margin:6px 2px}
+
+.an-ed{display:grid;gap:6px}
+.an-ed-cab,.an-ed-l{display:grid;grid-template-columns:64px 1.5fr 1.1fr 140px 64px 36px;gap:10px;align-items:center}
+.an-ed-cab{font:700 12px Inter,sans-serif;color:#94A3B8;text-transform:uppercase;letter-spacing:.04em;padding:0 4px}
+.an-ed-l{padding:6px 4px;border-bottom:1px solid #F1F5F9}.an-ed-l.off{opacity:.5}
+.an-ed-l input[type=text]{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #DCE3EC;border-radius:10px;font:14.5px Inter,sans-serif}
+.an-ed-l input.an-data{text-align:center;font-weight:700;letter-spacing:.03em}
+.an-ed-foto{position:relative;cursor:pointer;display:grid;justify-items:center}
+.an-ed-foto em{font-style:normal;font-size:10.5px;color:#BE185D;font-weight:700}
+.an-ed-foto.nova em{color:#16A34A}
+.an-sw{position:relative;display:inline-block;width:42px;height:24px}.an-sw input{opacity:0;width:0;height:0}
+.an-sw span{position:absolute;inset:0;border-radius:999px;background:#CBD5E1;cursor:pointer;transition:.2s}
+.an-sw span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+.an-sw input:checked+span{background:#E0457B}.an-sw input:checked+span:before{transform:translateX(18px)}
+.an-rm{border:0;background:#F8FAFC;color:#94A3B8;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px}.an-rm:hover{background:#FEE2E2;color:#B91C1C}
+.an-add{border-top:1px solid var(--borda,#E5ECF5);background:#FFF9FB}
+.an-add>b{display:block;font-size:15px}.an-add>small{color:#64748B}
+.an-add-g{display:grid;grid-template-columns:1fr 1.3fr 1fr 130px 1.1fr 1.1fr auto;gap:10px;align-items:end;margin-top:10px}
+@media (max-width:900px){.an-ed-cab{display:none}.an-ed-l{grid-template-columns:56px 1fr 1fr;row-gap:6px}.an-add-g{grid-template-columns:1fr 1fr}}
+.an-nm{display:grid;gap:4px}.an-ed-l input.an-comp{font-size:12.5px!important;padding:6px 10px!important;color:#64748B;background:#F8FAFC}
